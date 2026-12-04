@@ -1,0 +1,106 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+
+export const post = {
+  day: 84,
+  title: 'Day 84',
+  date: '2026-11-29',
+  description: 'bowling with family',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span>
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <p class="mt-5 text-sm text-[var(--muted)]">
+        {
+          new Date(post.date).toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        }
+      </p>
+
+      <p
+        class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
+      >
+        {post.description}
+      </p>
+    </header>
+
+    <!-- Content -->
+    <divh class="space-y-14 leading-8">
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today,We were celebrating dad birthday, becouse tomorrow I need to return Lodz, so I cant be with him in his birthday,
+          we ate cake, me and my brother bought a gift for him but this gift didn't arived for some reason, so,
+          I only gave gime a chockolate and I told him about a gift we bought but it didn't arived yet 
+          Dad invited us to play bowling, so we played, two times I was last and one time I was second, 
+          I'm not that good as I was thinking I'll be, after bowling we continued "Game of Throne"
+          and I needed to back to Lodz so from 8pm - 2am I was in train, I tried to use this time better than usual,
+          I readed part of a book, I did some flascards, but still for the most of the time. I watched series  </p>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width" />
+            <meta name="generator" content={Astro.generator} />
+            <title>Document</title>
+        </head>
+          <body> </body>
+        </html>
+      </section>
+    </divh>
+  </article>
+
+  <!-- Section -->
+  <section class="py-5">
+    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+      Plans for tomorrow
+    </h2>
+
+    <p>
+    tomorrow I have lessons like TI,Phisic and logic, and I'll arive late so I'll go sleep earlier  </p>
+
+    <!-- Section -->
+    <section>
+      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+        How I rate this day
+      </h2>
+      <div class="space-y-4">
+        <p>
+          I'll give 1,I didn't done anything valuable 
+        </p>
+        <DayRating class="w-full" rating={1} />
+      </div>
+    </section>
+  </section>
+</Layout>
