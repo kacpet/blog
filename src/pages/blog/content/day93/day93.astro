@@ -1,0 +1,111 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+
+export const post = {
+  day: 93,
+  title: 'Day 93',
+  date: '2026-12-08',
+  description: 'my task got accepted',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <p class="mt-5 text-sm text-[var(--muted)]">
+        {
+          new Date(post.date).toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        }
+      </p>
+
+      
+        class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
+      >
+        {post.description}
+      </p>
+    </header>
+
+    <!-- Content -->
+    <divh class="space-y-14 leading-8">
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today, I started day from creating a prompt to AI to create a profesionall prompt
+          to another AI to create best possible flashcards from description, I think It went 
+          quite good becouse number of flashcards went from 400 ---> 200 and most of them are 
+          important or at least I think so... , after this, I prepare for math, and wrote it
+           I'm 99% sure I pass but there's always 1% that world will be destroyed before I'll pass
+          and bettwen the time I wrote exam and have math, I played bilard with friend in dormitory,
+          and we have draw, I went late for math becouse I didnt bring phone for the first time so, 
+          I needed to go two times, but nothing important happend at math, and I finally have client 
+          for training, so I'll trin him thurstady bettwen 3;30pm-4;30pm, I learn from flashcards I created,
+          and went for training ,and after I saw a message at discord that,my task got accepted and they want
+          to talk about my task,I think thats great, and after I returned I wrote this blog for last 3 days and went sleep  </p>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width" />
+            <meta name="generator" content={Astro.generator} />
+            <title>Document</title>
+        </head>
+          <body> </body>
+        </html>
+      </section>
+    </divh>
+  </article>
+
+  <!-- Section -->
+  <section class="py-5">
+    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+      Plans for tomorrow 
+    </h2>
+
+    <p>
+    tomorrow, I have a lot of lessons, I need to learn chemistry becouse I have only
+    2 days left to prepare and I don't feel like I'm prepare in even 50% </p>
+    <!-- Section -->
+    <section>
+      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+        How I rate this day
+      </h2>
+      <div class="space-y-4">
+        <p>
+          I'll give 2,I created flashcards for chemistry, prompt to create
+          flashcards, I learned chemistry from them, and I  wrote a blog
+        </p>
+        <DayRating class="w-full" rating={2} />
+      </div>
+    </section>
+  </section>
+</Layout>
