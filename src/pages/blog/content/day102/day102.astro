@@ -1,0 +1,113 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+
+export const post = {
+  day: 102,
+  title: 'Day 102',
+  date: '2026-12-17',
+  description: '',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span>
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <p class="mt-5 text-sm text-[var(--muted)]">
+        {
+          new Date(post.date).toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        }
+      </p>
+
+      class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8
+      text-[var(--muted)] sm:text-xl"
+      <p>
+        {post.description}
+      </p>
+    </header>
+
+    <!-- Content -->
+    <divh class="space-y-14 leading-8">
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today, I finished a book I was reading recentlyj, the title is "48h
+          day", it's about how to manage your time, there was a lot of tips, how
+          to make things, that most of people do but faster, or how to decide
+          which things is important for you everyday, this book is quite easy
+          writed, and becouse of that I almost didn't have any problems with
+          reading, except of the time, but recently, I had more time for
+          reading, I also bought new kichen scale, and today was last lesson
+          from phisic labs
+        </p>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width" />
+            <meta name="generator" content={Astro.generator} />
+            <title>Document</title>
+          </head>
+          <body> </body>
+        </html>
+      </section>
+    </divh>
+  </article>
+
+  <!-- Section -->
+  <section class="py-5">
+    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+      Plans for tomorrow
+    </h2>
+
+    <p>
+      tomorrow, I'll think about what I can add to blog becouse of 100day of
+      writing blog, I also want to read something, It'll be probably book in
+      English to make my english better, and I'll think about what I also can
+      improve and it'll be useful, becouse I need a goal I'll try to achive
+    </p>
+    <!-- Section -->
+    <section>
+      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+        How I rate this day
+      </h2>
+      <div class="space-y-4">
+        <p>
+          I'll give 3, I reded book quite long and I learnded for myself not for
+          studies, so It was quite good day, and I improved quality of my future
+          flascards, and added some new
+        </p>
+        <DayRating class="w-full" rating={3} />
+      </div>
+    </section>
+  </section>
+</Layout>
