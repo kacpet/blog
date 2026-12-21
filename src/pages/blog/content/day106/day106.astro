@@ -1,0 +1,131 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import HabitTracker from '../../../../components/HabitTracker.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
+export const post = {
+  day: 106,
+  title: 'Day 106',
+  date: '2026-12-21',
+  description: 'Raptors meeting',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+  habits: {
+    reading: true,
+    training: false,
+    sleep8h: true,
+    learning: true,
+  },
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span>
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
+
+      {
+        post.description && (
+          <p class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl">
+            {post.description}
+          </p>
+        )
+      }
+
+      <HabitTracker habits={post.habits} />
+    </header>
+
+    <!-- Content -->
+    <div class="space-y-14 leading-8">
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today,I had lessons from 8am to 2 pm, after them, I went for meeting
+          to raptors, we planned everything on sunday one week ago, and they
+          remembered about this meeting, Bartosz (Leader of programmers)
+          explained me how the rover works, and I even could try to move It by
+          myself, using xbox controler that was connected to my laptop that was
+          connected, to rover by wifi, and this rover was connected by lan to
+          internet, and everything worked somehow, after I learned everything I
+          should know as programmer, I installed my project to rover, and my
+          code was working, but not exactly as It should becouse my code,
+          changed scale only at handleInput event, so when handleInput event in
+          longer than 7s scale wasn't correct, luckily fix was easy, I only
+          needed to change place where I updated the scales from handleInput to
+          publish command, this fix taked more time than It should and becouse
+          of that, I couldn't eat kebab with him, wat is quite unlucky, but
+          still I didnt expected this meeting to be so valuable, becouse I
+          learned everything about rover, what we are doing now, what we were
+          doing earlier, our future goals, and some usefull things in terminal
+          like using "TAB" its the most powerful key on keyboard I ever seen, I
+          almost can't belive I didnt use it earlier, and some other tricks,
+          meeting ended about ~6-7pm, after this I returned I made dinner, and I
+          was learning some math, I wrote this blog and I went sleep
+        </p>
+      </section>
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+        <p>
+          tomorrow, I have materials and AISD I should end about 4;30pm, and I
+          have train at 6;51pm, and I should be at home at 00;35, so I need to
+          use time before and after lessons as much as I can
+        </p>
+      </section>
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <p>
+          I'll give 4, I thinkg this day was kinda producive, it'd much harder
+          to learn that much bymyself, in that short time, and I readed book and
+          learned, so I made big part of my habbits from the list
+        </p>
+        <div class="space-y-4">
+          <DayRating class="w-full" rating={4} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={106} />
+  </article>
+</Layout>
