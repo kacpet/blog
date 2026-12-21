@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 95,
@@ -36,25 +38,30 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
-      
+      <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
-      <p>
+      >
         {post.description}
       </p>
     </header>
 
     <!-- Content -->
-    <divh class="space-y-14 leading-8">
+    <div class="space-y-14 leading-8">
       <!-- Section -->
       <section>
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -62,44 +69,14 @@ export const post = {
         </h2>
         <p>
           Today,exactly like every other day in this week i learned chemistry
-          befeore and after lessons, becouse of weird situation I had my training earlier
-          so I went for It, I thinking about changing the way I train after christmas
-          becouse I dont feel like they are good enought to train with me, I need
-          better trainigs and They should be nearer than Vera, after training I also learned 
-          and I went sleep early</p>
-        <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width" />
-            <meta name="generator" content={Astro.generator} />
-            <title>Document</title>
-        </head>
-          <body> </body>
-        </html>
-      </section>
-    </divh>
-  </article>
-
-  <!-- Section -->
-  <section class="py-5">
-    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-      Plans for tomorrow 
-    </h2>
-
-    <p>
-    tomorrow,I'll wri</p>
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll give 1,I only learn chemistry today and i was on lessons, nothing special,
-          Idk what I did wrong that I didnt have time for anything else, chemistry is too hard....
+          befeore and after lessons, becouse of weird situation I had my
+          training earlier so I went for It, I thinking about changing the way I
+          train after christmas becouse I dont feel like they are good enought
+          to train with me, I need better trainigs and They should be
         </p>
-        <DayRating class="w-full" rating={1} />
-      </div>
-    </section>
-  </section>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
 </Layout>

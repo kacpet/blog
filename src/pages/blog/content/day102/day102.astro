@@ -1,12 +1,14 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 102,
   title: 'Day 102',
   date: '2026-12-17',
-  description: '',
+  description: 'I finished 48h day book',
   category: 'Daily',
   tags: ['Astro', 'Tailwind CSS', 'Web Development'],
 }
@@ -36,26 +38,24 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
-
-      class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8
-      text-[var(--muted)] sm:text-xl"
-      <p>
-        {post.description}
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
     </header>
 
     <!-- Content -->
-    <divh class="space-y-14 leading-8">
-      <!-- Section -->
+    <div class="space-y-14 leading-8">
       <section>
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
           What I did today?
@@ -70,44 +70,37 @@ export const post = {
           reading, I also bought new kichen scale, and today was last lesson
           from phisic labs
         </p>
-        <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width" />
-            <meta name="generator" content={Astro.generator} />
-            <title>Document</title>
-          </head>
-          <body> </body>
-        </html>
       </section>
-    </divh>
-  </article>
 
-  <!-- Section -->
-  <section class="py-5">
-    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-      Plans for tomorrow
-    </h2>
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
 
-    <p>
-      tomorrow, I'll think about what I can add to blog becouse of 100day of
-      writing blog, I also want to read something, It'll be probably book in
-      English to make my english better, and I'll think about what I also can
-      improve and it'll be useful, becouse I need a goal I'll try to achive
-    </p>
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
         <p>
-          I'll give 3, I reded book quite long and I learnded for myself not for
-          studies, so It was quite good day, and I improved quality of my future
-          flascards, and added some new
+          tomorrow, I'll think about what I can add to blog becouse of 100day of
+          writing blog, I also want to read something, It'll be probably book in
+          English to make my english better, and I'll think about what I also
+          can improve and it'll be useful, becouse I need a goal I'll try to
+          achive
         </p>
-        <DayRating class="w-full" rating={3} />
-      </div>
-    </section>
-  </section>
+      </section>
+
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 3, I reded book quite long and I learnded for myself not
+            for studies, so It was quite good day, and I improved quality of my
+            future flascards, and added some new
+          </p>
+          <DayRating class="w-full" rating={3} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
 </Layout>

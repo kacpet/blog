@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 7,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -70,26 +78,29 @@ export const post = {
           another one about creativity
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>I FINALLY have free day so I'll learn English, and Next JS</p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>I'll give 7/10, but I probably did more things than i should</p>
+        </div>
+
+        <DayRating class="w-full" rating={7} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>I FINALLY have free day so I'll learn English, and Next JS</p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>I'll give 7/10, but I probably did more things than i should</p>
-      </div>
-    </section>
-    <DayRating class="w-full" rating={7} />
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

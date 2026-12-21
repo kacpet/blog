@@ -1,0 +1,112 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import HabitTracker from '../../../../components/HabitTracker.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
+export const post = {
+  day: 103,
+  title: 'Day 103',
+  date: '2026-12-18',
+  description: 'new thigs added to blog',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+  habits: {
+    reading: false,
+    training: true,
+    sleep8h: true,
+    learning: true,
+  },
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span>
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
+
+      {
+        post.description && (
+          <p class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl">
+            {post.description}
+          </p>
+        )
+      }
+
+      <HabitTracker habits={post.habits} />
+    </header>
+
+    <!-- Content -->
+    <div class="space-y-14 leading-8">
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today, I created some new flascards and I learned from them, I also
+          bought a t-shirt for work, becouse I'll go to Biedronka to work, from
+          7am to 3pm, I also fixed every day at blog(becouse there was a syntax
+          error in some files) I also added some new things to blog like
+          navigation in days, and habbit tracker, And word counter and time of
+          reading, I also was at training, and I went sleep quite early
+        </p>
+      </section>
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>tomorrow, I'll work at biedronka, and I want to work with my blog</p>
+      </section>
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <p>
+          I'll give 3, becouse I updated blog, I created new flashcards, I was
+          at training
+        </p>
+        <div class="space-y-4">
+          <DayRating class="w-full" rating={3} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
+</Layout>

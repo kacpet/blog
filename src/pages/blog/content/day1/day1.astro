@@ -1,6 +1,9 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
 export const post = {
   day: 1,
   title: 'My first blog post',
@@ -35,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -106,6 +114,7 @@ export const post = {
             least give them some inspiration. <br />
             Or maybe it will be that interesting that they'll read this for fun.
           </p>
+
           <p>
             Who knows? I don't know yet, but I hope it will be a good experience
             for both me and my readers.<br />
@@ -164,71 +173,72 @@ export const post = {
           It's not boring, and only 992ep left me to listen, I also listned 3 audiobooks
           recently(not today), becouse my work is boring, and I have to listen to
           something.
-          <ul>
-            <li class="flex gap-3">
-              <span
-                class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
-              ></span>
+        </p>
 
-              <span>
-                "The Upside of Stress" - McGonigal Kelly, It was quite good
-                book, it was about stress, most of people think that stress is a
-                bad thing, but not in this book, author is thinking that the way
-                we are thinking about the stress is the reason, why its bad, if
-                we'll think about stress like a good thing that help us when we
-                do somethimg that is important for us then stress should become
-                our ally
-              </span>
-            </li>
+        <ul>
+          <li class="flex gap-3">
+            <span
+              class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
+            ></span>
 
-            <li class="flex gap-3">
-              <span
-                class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
-              ></span>
+            <span>
+              "The Upside of Stress" - McGonigal Kelly, It was quite good book,
+              it was about stress, most of people think that stress is a bad
+              thing, but not in this book, author is thinking that the way we
+              are thinking about the stress is the reason, why its bad, if we'll
+              think about stress like a good thing that help us when we do
+              somethimg that is important for us then stress should become our
+              ally
+            </span>
+          </li>
 
-              <span>
-                "Emotional intelligence"-Daniel Goleman,I'm not a big fan of
-                this book, It lasted forever (about 20h) , I even thought about
-                turn this audiobook off, but I didn't , so it was about this
-                that emotional intelligence is the most important thing, u need
-                to achieve a success, I'm still not fully agree with this, but
-                It can be helpful when u have empathy and u can understand what
-                other people feel, and control your emotions and u can even work
-                to build Emotional intelligence so why not?
-              </span>
-            </li>
+          <li class="flex gap-3">
+            <span
+              class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
+            ></span>
 
-            <li class="flex gap-3">
-              <span
-                class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
-              ></span>
+            <span>
+              "Emotional intelligence"-Daniel Goleman,I'm not a big fan of this
+              book, It lasted forever (about 20h) , I even thought about turn
+              this audiobook off, but I didn't , so it was about this that
+              emotional intelligence is the most important thing, u need to
+              achieve a success, I'm still not fully agree with this, but It can
+              be helpful when u have empathy and u can understand what other
+              people feel, and control your emotions and u can even work to
+              build Emotional intelligence so why not?
+            </span>
+          </li>
 
-              <span>
-                "Mindfulness in 10 minutes"- S.J. Scott and Barrie Davenport,
-                this audiobook was quick and fun to listen, it was about 71
-                habits that'll help you to live in present moment, I didn't
-                expect a lot from this audiobook, but it has some rly good
-                habits, they aren't hard and some of them are just better
-                version of things we are doing every day, the most important
-                thing for me I needed to relise was that if u will wake up at 7
-                a.m. and other person will go to sleep at the same time and wake
-                up at 5 a.m. and it'll be repeating for 40 years, so the person
-                that wake up later, lost almost 5 full years (if 1d = 17h (2h
-                lost per day )):
-              </span>
-            </li>
-          </ul>
-          Calculations:
-          <pre
-            class="my-6 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm leading-7"><code>P1(0-5AM) 5H SPLEEP
+          <li class="flex gap-3">
+            <span
+              class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
+            ></span>
+
+            <span>
+              "Mindfulness in 10 minutes"- S.J. Scott and Barrie Davenport, this
+              audiobook was quick and fun to listen, it was about 71 habits
+              that'll help you to live in present moment, I didn't expect a lot
+              from this audiobook, but it has some rly good habits, they aren't
+              hard and some of them are just better version of things we are
+              doing every day, the most important thing for me I needed to
+              relise was that if u will wake up at 7 a.m. and other person will
+              go to sleep at the same time and wake up at 5 a.m. and it'll be
+              repeating for 40 years, so the person that wake up later, lost
+              almost 5 full years (if 1d = 17h (2h lost per day )):
+            </span>
+          </li>
+        </ul>
+
+        Calculations:
+        <pre
+          class="my-6 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm leading-7"><code>P1(0-5AM) 5H SPLEEP
 AVAILABLE TIME: (24-5) x 365 x 40 = 277'400 H
 
 P2(0-7AM) 7H SPLEEP
 AVAILABLE TIME: (24-7) x 365 x 40 = 248'200 H
 
 DIFFRENCE: 277'400 - 248'200 = 29'200 H / (24-7) H ~ 1'718 D / 365 D ~ 4.7 Y
-            </code></pre>
-        </p>
+          </code></pre>
       </section>
 
       <!-- Section -->
@@ -238,9 +248,12 @@ DIFFRENCE: 277'400 - 248'200 = 29'200 H / (24-7) H ~ 1'718 D / 365 D ~ 4.7 Y
         </h2>
 
         <p>
-          I'll wake up early,I'll make my bed, I'll drink glass of water, I will create blog page and about (now it doesn't exits only day page, and home)
-          I also want to read book titled "think faster, talk smarter" unfortunetly it's not translated to polish so it'll be challanging, at least I want to start this book,
-          Thats probably everything, I'd be really satisfied if I'll do everything
+          I'll wake up early,I'll make my bed, I'll drink glass of water, I will
+          create blog page and about (now it doesn't exits only day page, and
+          home) I also want to read book titled "think faster, talk smarter"
+          unfortunetly it's not translated to polish so it'll be challanging, at
+          least I want to start this book, Thats probably everything, I'd be
+          really satisfied if I'll do everything
         </p>
       </section>
 
@@ -249,14 +262,18 @@ DIFFRENCE: 277'400 - 248'200 = 29'200 H / (24-7) H ~ 1'718 D / 365 D ~ 4.7 Y
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
           How I rate this day
         </h2>
+
         <div class="space-y-4">
           <p>
-            I'll give 7/10, it was quite productive day (I hope this blog is readable, I know, I'm not very good at writing)
+            I'll give 7/10, it was quite productive day (I hope this blog is
+            readable, I know, I'm not very good at writing)
           </p>
+
+          <DayRating class="w-full" rating={7} />
         </div>
-        
       </section>
-      <DayRating class="w-full" rating={7}></DayRating>
     </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

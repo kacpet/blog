@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 16,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -66,33 +74,35 @@ export const post = {
           anything today
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          I'll install linux at my iPad, and download every app I'll need I also
+          want to watch movie "The shawshank redemption" my friend said it's a
+          great movie, his favorite
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll gave 4/10, I meet with my friend, as planed, and I recived iPad
+            nothing special
+          </p>
+        </div>
+        <DayRating class="w-full" rating={4} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        I'll install linux at my iPad, and download every app I'll need I also
-        want to watch movie "The shawshank redemption" my friend said it's a
-        great movie, his favorite
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll gave 4/10, I meet with my friend, as planed, and I recived iPad
-          nothing special
-        </p>
-      </div>
-      <DayRating class="w-full" rating={4} />
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

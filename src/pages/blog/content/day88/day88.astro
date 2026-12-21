@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 88,
@@ -36,72 +38,52 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
-      
+      <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
-      <p>
+      >
         {post.description}
       </p>
     </header>
 
     <!-- Content -->
-    <divh class="space-y-14 leading-8">
+    <div class="space-y-14 leading-8">
       <!-- Section -->
       <section>
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
           What I did today?
         </h2>
-        <p>
-          Today, I slept for 8h as planed, and not long after I wake up I got info that our phisic raport is bad
-          so ofc we(me and my teammate) needed to fix it,I was doing it whole morining, and I went for math, and 
-          weather was rly chelenging, ice was everywhere outside, I tried to ride by bike
-          as always and It was awful decison becouse I overturn and I'm going to have
-          bruise and a scrape, and ofc after math I still needed to finish phisic, and prepare for lab we have and also made dinner,
-          after this I went for phisic we made this experiment, and ofc, we had another chemistry raport to write after 
-          I don't want to think about this phisic raport about experiment we made today, but luckyly I went sleep quite early, but later
-          than I wanted </p>
-        <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width" />
-            <meta name="generator" content={Astro.generator} />
-            <title>Document</title>
-        </head>
-          <body> </body>
-        </html>
-      </section>
-    </divh>
-  </article>
 
-  <!-- Section -->
-  <section class="py-5">
-    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-      Plans for tomorrow
-    </h2>
-
-    <p>
-    tomorrow is friday, it's free day, I'll rest a bit becouse I had hard week,I also, want to write blog, 
-    and I also want to start doing task for Raptors </p>
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
         <p>
-          I'll give 1,I didn't done anything valuable 
+          Today, I slept for 8h as planed, and not long after I wake up I got
+          info that our phisic raport is bad so ofc we(me and my teammate)
+          needed to fix it,I was doing it whole morining, and I went for math,
+          and weather was rly chelenging, ice was everywhere outside, I tried to
+          ride by bike as always and It was awful decison becouse I overturn and
+          I'm going to have bruise and a scrape, and ofc after math I still
+          needed to finish phisic, and prepare for lab we have and also made
+          dinner, after this I went for phisic we made this experiment, and ofc,
+          we had another chemistry raport to write after I don't want to think
+          about this phisic raport about experiment we made today, but luckyly I
+          went sleep quite early, but later than I wanted
         </p>
-        <DayRating class="w-full" rating={1} />
-      </div>
-    </section>
-  </section>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
 </Layout>

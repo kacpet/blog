@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 18,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -70,39 +78,56 @@ export const post = {
           day when I read that.
         </p>
       </section>
-      How I should look:
-      <img src={`${import.meta.env.BASE_URL}/day18/other.png`} />
 
-      How I look:
-      <img src={`${import.meta.env.BASE_URL}/day18/me.png`} />
+      <!-- Section -->
+      <section>
+        <p>How I should look:</p>
+        <img
+          src={`${import.meta.env.BASE_URL}/day18/other.png`}
+          alt="How I should look"
+        />
+      </section>
+
+      <!-- Section -->
+      <section>
+        <p>How I look:</p>
+        <img
+          src={`${import.meta.env.BASE_URL}/day18/me.png`}
+          alt="How I look"
+        />
+      </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          It'll be my last day at work so, I want to finish Witcher that I
+          started, I also want to start reading books before going to sleep, and
+          I'll spend time with my family because it'll be also last day at home,
+          and I'll go at training (so I don't have that much time work(5;45-18)
+          training (20-22)) I don't think I can do much more
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 2/10, at least I got new haircut, and spend time with
+            family
+          </p>
+        </div>
+
+        <DayRating class="w-full" rating={2} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        It'll be my last day at work so, I want to finish Witcher that I
-        started, I also want to start reading books before going to sleep, and
-        I'll spend time with my family because it'll be also last day at home,
-        and I'll go at training (so I don't have that much time work(5;45-18)
-        training (20-22)) I don't think I can do much more
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll give 2/10, at least I got new haircut, and spend time with family
-        </p>
-        <DayRating class="w-full" rating={2} />
-      </div>
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

@@ -1,12 +1,14 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 101,
   title: 'Day 101',
   date: '2026-12-16',
-  description: '',
+  description: 'Reports, homework and reading in wednesday',
   category: 'Daily',
   tags: ['Astro', 'Tailwind CSS', 'Web Development'],
 }
@@ -36,26 +38,24 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
-
-      class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8
-      text-[var(--muted)] sm:text-xl"
-      <p>
-        {post.description}
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
     </header>
 
     <!-- Content -->
-    <divh class="space-y-14 leading-8">
-      <!-- Section -->
+    <div class="space-y-14 leading-8">
       <section>
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
           What I did today?
@@ -67,38 +67,32 @@ export const post = {
           have one overdue, I didn't done them but I should remember about them,
           I learnded some math and I readed book before I went sleep
         </p>
-        <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width" />
-            <meta name="generator" content={Astro.generator} />
-            <title>Document</title>
-          </head>
-          <body> </body>
-        </html>
       </section>
-    </divh>
-  </article>
 
-  <!-- Section -->
-  <section class="py-5">
-    <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-      Plans for tomorrow
-    </h2>
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
 
-    <p>tomorrow, I have math, and phisic, I done everything, I should learn</p>
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
         <p>
-          I'll give 3, I reded book quite long and I learnded for myself not for
-          studies, so It was quite good day
+          tomorrow, I have math, and phisic, I done everything, I should learn
         </p>
-        <DayRating class="w-full" rating={3} />
-      </div>
-    </section>
-  </section>
+      </section>
+
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 3, I reded book quite long and I learnded for myself not
+            for studies, so It was quite good day
+          </p>
+          <DayRating class="w-full" rating={3} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
 </Layout>

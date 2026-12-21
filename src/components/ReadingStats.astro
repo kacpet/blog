@@ -1,0 +1,17 @@
+
+
+<span id="reading-stats" class="text-sm text-[var(--muted)]">
+  · ... words · ... min read
+</span>
+
+<script>
+  const article = document.querySelector('article')
+  const statsEl = document.getElementById('reading-stats')
+
+  if (article && statsEl) {
+    const text = article.innerText.trim()
+    const words = text ? text.split(/\s+/).length : 0
+    const minutes = Math.max(1, Math.ceil(words / 200))
+    statsEl.textContent = `· ${words} words · ${minutes} min read`
+  }
+</script>

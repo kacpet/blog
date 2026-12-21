@@ -1,0 +1,36 @@
+---
+interface Props {
+  habits: {
+    reading?: boolean
+    training?: boolean
+    sleep8h?: boolean
+    learning?: boolean
+  }
+}
+
+const { habits } = Astro.props
+
+const labels: Record<string, string> = {
+  reading: 'Reading',
+  training: 'Training',
+  sleep8h: '8h Sleep',
+  learning: 'Learning',
+}
+---
+
+<div class="mt-6 flex flex-wrap gap-2">
+  {
+    Object.entries(habits).map(([key, done]) => (
+      <span
+        class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+          done
+            ? 'border-[var(--secondary)] bg-[var(--secondary)]/10 text-[var(--secondary)]'
+            : 'border-[var(--border)] text-[var(--muted)] opacity-60 line-through'
+        }`}
+      >
+        <span>{done ? '✓' : '×'}</span>
+        <span>{labels[key] ?? key}</span>
+      </span>
+    ))
+  }
+</div>

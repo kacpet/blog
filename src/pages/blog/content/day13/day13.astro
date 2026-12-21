@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 13,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -80,34 +88,37 @@ export const post = {
           routine, because my mindfulness habits are going well.
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          I'll try to download course with sounds, I'll try to start creating
+          reading habits, I will start with 0.5h I still need to precise at what
+          time, I think I'll do it after I wake up, I'll also learn Next.js and
+          I'll go to work where I'll finish audiobook about learning
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll have 3/10, It was fail, I tried to do something, but I didn't
+            check if it works correctly, + I could learn at home, but I didn't
+          </p>
+        </div>
+
+        <DayRating class="w-full" rating={3} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        I'll try to download course with sounds, I'll try to start creating
-        reading habits, I will start with 0.5h I still need to precise at what
-        time, I think I'll do it after I wake up, I'll also learn Next.js and
-        I'll go to work where I'll finish audiobook about learning
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll have 3/10, It was fail, I tried to do something, but I didn't
-          check if it works correctly, + I could learn at home, but I didn't
-        </p>
-      </div>
-      <DayRating class="w-full" rating={3} />
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

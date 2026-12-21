@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 61,
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -54,7 +61,7 @@ export const post = {
     </header>
 
     <!-- Content -->
-    <divh class="space-y-14 leading-8">
+    <div class="space-y-14 leading-8">
       <!-- Section -->
       <section>
         <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -73,26 +80,17 @@ export const post = {
           in this freamwork so I'll try to learn basics, or even more, after
           that I returned to dormitory ate something, I installed ROS2 becouse
           its the latest avaiable version of Ros
-          <html lang="en">
-            <head>
-              <meta charset="utf-8" />
-              <meta name="viewport" content="width=device-width" />
-              <meta name="generator" content={Astro.generator} />
-              <title>Document</title>
-            </head>
-            <body> </body>
-          </html>
         </p>
       </section>
-    </divh>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
 
-      <p>I want to rest tommorrow</p>
+        <p>I want to rest tommorrow</p>
+      </section>
 
       <!-- Section -->
       <section>
@@ -107,6 +105,8 @@ export const post = {
           <DayRating class="w-full" rating={4} />
         </div>
       </section>
-    </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>
