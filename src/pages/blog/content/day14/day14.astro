@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 14,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -74,36 +82,38 @@ export const post = {
           a project page
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          I'll read book after wake up for at least 10min, after, that I'll
+          create Next.js project page, and I'll write what I learned at Next.js
+          page I also creating + I need to go to sleep earlier than usual to
+          change my sleep cycle, because I was working at night, and from now
+          I'm working at days
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll gave 6/10, I watched Next.js course, I started a new habits and
+            I rest my mind a bit, by listening Witcher at work, I like the way
+            that day looks
+          </p>
+        </div>
+        <DayRating class="w-full" rating={6} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        I'll read book after wake up for at least 10min, after, that I'll create
-        Next.js project page, and I'll write what I learned at Next.js page I
-        also creating + I need to go to sleep earlier than usual to change my
-        sleep cycle, because I was working at night, and from now I'm working at
-        days
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll gave 6/10, I watched Next.js course, I started a new habits and I
-          rest my mind a bit, by listening Witcher at work, I like the way that
-          day looks
-        </p>
-      </div>
-      <DayRating class="w-full" rating={6} />
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

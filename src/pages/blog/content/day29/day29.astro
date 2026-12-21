@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 29,
   title: 'Day 29',
-  date: '2026-10-4',
+  date: '2026-10-04',
   description: 'day when I finally end course',
   category: 'Daily',
   tags: ['Astro', 'Tailwind CSS', 'Web Development'],
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -69,33 +76,35 @@ export const post = {
           course, next time
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          Tomorrow I'll go to studies, I'll borrow new book from library, meybe
+          I'll start page for Next projets,
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 6/10, I finally made this course, becouse of that, I'm
+            really happy of this day, and I was at badminton, and I read part of
+            book
+          </p>
+          <DayRating class="w-full" rating={6} />
+        </div>
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        Tomorrow I'll go to studies, I'll borrow new book from library, meybe
-        I'll start page for Next projets,
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll give 6/10, I finally made this course, becouse of that, I'm
-          really happy of this day, and I was at badminton, and I read part of
-          book
-        </p>
-        <DayRating class="w-full" rating={6} />
-      </div>
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

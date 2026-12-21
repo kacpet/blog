@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 49,
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -62,21 +69,22 @@ export const post = {
         </h2>
         <p>
           Today,I was at badminton tournament and I won everything, I also had a
-          client for training, and I boughe electric bike, and I wrote blog for a few last days
+          client for training, and I boughe electric bike, and I wrote blog for
+          a few last days
         </p>
       </section>
-    </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
 
-      <p>
-       I'll go to lessons, I need to buy, 
-       banaana, and eggs, I need to compleate projects, and I want to prepare for python test
-      </p>
+        <p>
+          I'll go to lessons, I need to buy, banaana, and eggs, I need to
+          compleate projects, and I want to prepare for python test
+        </p>
+      </section>
 
       <!-- Section -->
       <section>
@@ -85,11 +93,14 @@ export const post = {
         </h2>
         <div class="space-y-4">
           <p>
-            I'll give 5/10 I did my best I think it was realy hard to do it next time
+            I'll give 5/10 I did my best I think it was realy hard to do it next
+            time
           </p>
           <DayRating class="w-full" rating={5} />
         </div>
       </section>
-    </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

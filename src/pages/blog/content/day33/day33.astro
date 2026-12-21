@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 33,
   title: 'Day 33',
-  date: '2026-10-8',
+  date: '2026-10-08',
   description: 'I got a new bike',
   category: 'Daily',
   tags: ['Astro', 'Tailwind CSS', 'Web Development'],
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -71,32 +78,35 @@ export const post = {
           did part of UI/UX course and not long after I went to sleep
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          Tomorrow, I only have Chemistry, but I also plan to wash my clothes,
+          I'll make pasta first time, I'll do course, and I'll go for AZS
+          training
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 5/10, I got a new bike, I did part of a course, and I fix
+            figma, quite good day
+          </p>
+          <DayRating class="w-full" rating={5} />
+        </div>
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        Tomorrow, I only have Chemistry, but I also plan to wash my clothes,
-        I'll make pasta first time, I'll do course, and I'll go for AZS training
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll give 5/10, I got a new bike, I did part of a course, and I fix
-          figma, quite good day
-        </p>
-        <DayRating class="w-full" rating={5} />
-      </div>
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

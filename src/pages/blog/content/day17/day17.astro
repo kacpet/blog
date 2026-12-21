@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 17,
@@ -36,15 +38,21 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -72,37 +80,41 @@ export const post = {
           and I packed for my studies
         </p>
       </section>
+
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          I'll go to work, good if I'll cut my hairs a bit, and I want to bring
+          my reading habit to life but in diffrent way, not after wake up, but
+          before going to sleep, for at least 10min, I hope I'll end Witcher
+          (becouse I didn't yet) and there are two options I'll find another
+          book worth listning or I'll listen next book of Witcher both sounds
+          good for me I need to use Empik Go, becouse I paid so It must be worth
+          for me
+        </p>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll gave 2/10, I was just playing with my iPad, and watched movie,
+            It doesn't sounds like a good day but It was everything I did today
+            (I didn't count training becouse It's a hobby)
+          </p>
+        </div>
+
+        <DayRating class="w-full" rating={2} />
+      </section>
     </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-
-      <p>
-        I'll go to work, good if I'll cut my hairs a bit, and I want to bring my
-        reading habit to life but in diffrent way, not after wake up, but before
-        going to sleep, for at least 10min, I hope I'll end Witcher (becouse I
-        didn't yet) and there are two options I'll find another book worth
-        listning or I'll listen next book of Witcher both sounds good for me I
-        need to use Empik Go, becouse I paid so It must be worth for me
-      </p>
-    </section>
-
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
-        <p>
-          I'll gave 2/10, I was just playing with my iPad, and watched movie, It
-          doesn't sounds like a good day but It was everything I did today (I
-          didn't count training becouse It's a hobby)
-        </p>
-        <DayRating class="w-full" rating={2} />
-      </div>
-    </section>
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

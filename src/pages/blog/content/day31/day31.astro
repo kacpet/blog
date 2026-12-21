@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 31,
   title: 'Day 31',
-  date: '2026-10-6',
+  date: '2026-10-06',
   description: 'I set a new shelf',
   category: 'Daily',
   tags: ['Astro', 'Tailwind CSS', 'Web Development'],
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -69,35 +76,43 @@ export const post = {
           diffrent plan a bit, but It's still fine
         </p>
       </section>
-    </div>
-    Image of shelf here:
-    <img src={`${import.meta.env.BASE_URL}/day31/shelf.png`} />
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
+      <section>
+        Image of shelf here:
+        <img
+          src={`${import.meta.env.BASE_URL}/day31/shelf.png`}
+          alt="Shelf added to my desk"
+        />
+      </section>
 
-      <p>
-        Tomorrow, I have a free day, so I'll try to end UI/UX course I started,
-        and, I also have reservation for badminton so I'll go, I also want to
-        read part of book
-      </p>
-    </section>
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
 
-    <!-- Section -->
-    <section>
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        How I rate this day
-      </h2>
-      <div class="space-y-4">
         <p>
-          I'll give 4/10, I created shelf and it was my main achivment today,
-          but I also did some other things
+          Tomorrow, I have a free day, so I'll try to end UI/UX course I
+          started, and, I also have reservation for badminton so I'll go, I also
+          want to read part of book
         </p>
-        <DayRating class="w-full" rating={4} />
-      </div>
-    </section>
+      </section>
+
+      <!-- Section -->
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <div class="space-y-4">
+          <p>
+            I'll give 4/10, I created shelf and it was my main achivment today,
+            but I also did some other things
+          </p>
+          <DayRating class="w-full" rating={4} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>

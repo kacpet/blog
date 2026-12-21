@@ -1,0 +1,112 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import HabitTracker from '../../../../components/HabitTracker.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
+export const post = {
+  day: 104,
+  title: 'Day 104',
+  date: '2026-12-19',
+  description: 'I worked in Biedronka',
+  category: 'Daily',
+  tags: ['Astro', 'Tailwind CSS', 'Web Development'],
+  habits: {
+    reading: false,
+    training: false,
+    sleep8h: true,
+    learning: false,
+  },
+}
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span
+          class="font-medium uppercase tracking-widest text-[var(--secondary)]"
+        >
+          {post.category}
+        </span>
+
+        <span class="text-[var(--border)]">/</span>
+
+        <span class="text-[var(--muted)]">
+          Day {post.day}
+        </span>
+      </div>
+
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {post.title}
+      </h1>
+
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
+
+      {
+        post.description && (
+          <p class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl">
+            {post.description}
+          </p>
+        )
+      }
+
+      <HabitTracker habits={post.habits} />
+    </header>
+
+    <!-- Content -->
+    <div class="space-y-14 leading-8">
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I did today?
+        </h2>
+        <p>
+          Today, I wake up about 6 am, and not long after I went to work and I
+          was working from 7am to 3pm, I returned to dormitory about 4pm, I made
+          dinner and I tried to eat it, but I feelt really bad, probably becouse
+          I ate about 1kg of gummy bears, I also tried to eat dinner and it was
+          too much for me, I went sleep about 6pm, and I didnt done anything
+          today
+        </p>
+      </section>
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+
+        <p>
+          tomorrow, I want to make update to my blog and learn something, and
+          add new habits to my blog
+        </p>
+      </section>
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I rate this day
+        </h2>
+        <p>I'll give 1, I only worked at Biedronka and nothing else</p>
+        <div class="space-y-4">
+          <DayRating class="w-full" rating={1} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
+  </article>
+</Layout>

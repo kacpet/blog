@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../../layouts/Layout.astro'
 import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
 
 export const post = {
   day: 38,
@@ -36,15 +38,20 @@ export const post = {
         {post.title}
       </h1>
 
-      <p class="mt-5 text-sm text-[var(--muted)]">
-        {
-          new Date(post.date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          })
-        }
-      </p>
+      <div
+        class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]"
+      >
+        <span>
+          {
+            new Date(post.date).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+          }
+        </span>
+        <ReadingStats />
+      </div>
 
       <p
         class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl"
@@ -75,19 +82,19 @@ export const post = {
           regulary
         </p>
       </section>
-    </div>
 
-    <!-- Section -->
-    <section class="py-5">
-      <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-        Plans for tomorrow
-      </h2>
-      <p>
-        I'll prepare for materials, I also want to, watch part of course
-        becouse I didn't done this today, and I'll go for studies and after I
-        have badminton planed with dung, and I need to recive my rocket somehow
-        from decatlon
-      </p>
+      <!-- Section -->
+      <section class="py-5">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Plans for tomorrow
+        </h2>
+        <p>
+          I'll prepare for materials, I also want to, watch part of course
+          becouse I didn't done this today, and I'll go for studies and after I
+          have badminton planed with dung, and I need to recive my rocket
+          somehow from decatlon
+        </p>
+      </section>
 
       <!-- Section -->
       <section>
@@ -102,6 +109,8 @@ export const post = {
           <DayRating class="w-full" rating={4} />
         </div>
       </section>
-    </section>
+    </div>
+
+    <DayNav currentDay={post.day} maxDay={104} />
   </article>
 </Layout>
