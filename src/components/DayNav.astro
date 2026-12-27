@@ -1,12 +1,11 @@
+import {maxDay} from "../data/maxDay.ts"
 ---
 interface Props {
   currentDay: number
-  maxDay?: number
   basePath?: string
 }
 
-const { currentDay, maxDay, basePath = '/blog/blog/content/day' } = Astro.props
-
+const { currentDay, basePath = '/blog/blog/content/day' } = Astro.props
 const prevDay = currentDay > 1 ? currentDay - 1 : null
 const nextDay = !maxDay || currentDay < maxDay ? currentDay + 1 : null
 
