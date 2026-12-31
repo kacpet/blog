@@ -1,0 +1,80 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import HabitTracker from '../../../../components/HabitTracker.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
+export const post = {
+  "day": 115,
+  "title": "Day 115",
+  "date": "2026-12-30",
+  "description": "Don't comment...",
+  "category": "Daily",
+  "tags": [],
+  "habits": {
+    "reading": false,
+    "training": false,
+    "sleep8h": true,
+    "learning": false
+  },
+  "sections": [
+    {
+      "title": "What I did today?",
+      "text": "Today was a great occasion to get something done. I spent the whole day at home, and for some reason, I decided to play chess and learn new tactics. I reached 800 Elo in Blitz (I have 1000 in Rapid) and I switched the types of games I play because I think I'll learn more by playing five 3-minute games than one or two rapid games, but I didn't learn anything useful."
+    },
+    {
+      "title": "Plans for tomorrow",
+      "text": "We are going to Warsaw to celebrate the New Year. It will be a long trip, and I hope it will be worth it."
+    }
+  ],
+  "ratingTitle": "How I rate this day",
+  "ratingText": "I should make my priorities clear.",
+  "rating": 1,
+  "photos": []
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const longDate = new Date(post.date).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+})
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="font-medium uppercase tracking-widest text-[var(--secondary)]">{post.category}</span>
+        <span class="text-[var(--border)]">/</span>
+        <span class="text-[var(--muted)]">Day {post.day}</span>
+      </div>
+      <h1 class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{post.title}</h1>
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
+        <span>{longDate}</span>
+        <ReadingStats />
+      </div>
+      {post.description && (
+        <p class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl">{post.description}</p>
+      )}
+      <HabitTracker habits={post.habits} />
+    </header>
+
+    <div class="space-y-14 leading-8">
+      {post.sections.map((s) => (
+        <section>
+          <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">{s.title}</h2>
+          <p class="whitespace-pre-line">{s.text}</p>
+        </section>
+      ))}
+      {post.photos.map((src) => <img class="w-full rounded-lg" src={base + src} alt={post.title} />)}
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">{post.ratingTitle}</h2>
+        <p class="whitespace-pre-line">{post.ratingText}</p>
+        <div class="space-y-4">
+          <DayRating class="w-full" rating={post.rating} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} />
+  </article>
+</Layout>
