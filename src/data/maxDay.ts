@@ -1,1 +1,1 @@
-export const maxDay = 114
+export const maxDay = 116
