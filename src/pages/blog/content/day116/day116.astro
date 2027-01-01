@@ -1,0 +1,82 @@
+---
+import Layout from '../../../../layouts/Layout.astro'
+import DayRating from '../../rateDay/rateDay.astro'
+import DayNav from '../../../../components/DayNav.astro'
+import HabitTracker from '../../../../components/HabitTracker.astro'
+import ReadingStats from '../../../../components/ReadingStats.astro'
+
+export const post = {
+  "day": 116,
+  "title": "Day 116",
+  "date": "2026-12-31",
+  "description": "New Year",
+  "category": "Daily",
+  "tags": [],
+  "habits": {
+    "reading": false,
+    "training": false,
+    "sleep8h": true,
+    "learning": true
+  },
+  "sections": [
+    {
+      "title": "What I did today?",
+      "text": "I had to wake up early today because my family decided to spend New Year's in Warsaw. I was on the train from 7 a.m. to 12 a.m., and I used that time to study. When we arrived, we went shopping and I bought some clothes at Uniqlo because they have good pieces. Later, we went back to our apartment and tried to watch a movie, but I fell asleep during it. At about 8 p.m., we went into the city to see the Christmas attractions, and of course, there was a downpour. After walking in the rain for three hours, we decided to return to the apartment. We waited until midnight, exchanged New Year's wishes, and then went to sleep."
+    },
+    {
+      "title": "Plans for tomorrow",
+      "text": "I'll be returning to Szczecin after a six-hour ride. I'm going to my grandma's place to celebrate the New Year, and after that, I'll head back home."
+    }
+  ],
+  "ratingTitle": "How I rate this day",
+  "ratingText": "It was a pretty busy day, but it was quite good.",
+  "rating": 2,
+  "photos": [
+    "/day116/30b2de94f822.jpg"
+  ]
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const longDate = new Date(post.date).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+})
+---
+
+<Layout>
+  <article class="mx-auto max-w-3xl px-6 pb-24 pt-32">
+    <header class="mb-16">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="font-medium uppercase tracking-widest text-[var(--secondary)]">{post.category}</span>
+        <span class="text-[var(--border)]">/</span>
+        <span class="text-[var(--muted)]">Day {post.day}</span>
+      </div>
+      <h1 class="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{post.title}</h1>
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
+        <span>{longDate}</span>
+        <ReadingStats />
+      </div>
+      {post.description && (
+        <p class="mt-8 border-l-2 border-[var(--secondary)] pl-5 text-lg leading-8 text-[var(--muted)] sm:text-xl">{post.description}</p>
+      )}
+      <HabitTracker habits={post.habits} />
+    </header>
+
+    <div class="space-y-14 leading-8">
+      {post.sections.map((s) => (
+        <section>
+          <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">{s.title}</h2>
+          <p class="whitespace-pre-line">{s.text}</p>
+        </section>
+      ))}
+      {post.photos.map((src) => <img class="w-full rounded-lg" src={base + src} alt={post.title} />)}
+      <section>
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">{post.ratingTitle}</h2>
+        <p class="whitespace-pre-line">{post.ratingText}</p>
+        <div class="space-y-4">
+          <DayRating class="w-full" rating={post.rating} />
+        </div>
+      </section>
+    </div>
+
+    <DayNav currentDay={post.day} />
+  </article>
+</Layout>
